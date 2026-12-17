@@ -1,0 +1,22 @@
+# Store text with LF line endings, so Windows checkouts match Linux and CI.
+* text=auto eol=lf
+
+# Shell scripts and the git hooks must stay LF: Git for Windows' sh can't run
+# a script with CRLF line endings.
+*.sh text eol=lf
+.githooks/* text eol=lf
+
+# Binary files: README screenshots. Documents and dumps are never committed
+# (see .gitignore), but are marked binary in case one is ever staged.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.doc binary
+*.docx binary
+*.odt binary
+*.dump binary
+*.gz binary

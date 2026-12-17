@@ -1,0 +1,60 @@
+# Secrets and local environment (never commit)
+# .env holds the Anthropic API key and the database password; .env.example lists the names only.
+.env
+*.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# Private notes (never commit)
+# *.local.* also covers .claude/settings.local.json, CLAUDE.local.md and
+# .githooks/personal.local.txt (my details for the personal-detail scan).
+private/
+*.local.*
+
+# My private data lives outside the repo, in callback-data. These stop a copy
+# of any of it from coming in by mistake (never commit).
+callback-data/
+data/
+backups/
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.dump
+*.sql.gz
+*.ics
+master*.yaml
+master*.yml
+contact*.yaml
+contact*.yml
+!*.example.yaml
+!*.example.yml
+
+# Database files (never commit)
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
