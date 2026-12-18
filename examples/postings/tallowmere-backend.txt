@@ -1,0 +1,42 @@
+Software Engineer I, Backend (New Grad)
+Tallowmere Freight Systems
+Denver, CO or Boise, ID · Hybrid (3 days a week in the office)
+Full-time · Req ID: TF-24117
+Posted: December 3, 2026
+
+About us
+Tallowmere Freight Systems builds the software that regional carriers use to plan routes, track trailers and bill shippers. Our platform handles about two million shipment events a day.
+
+The role
+You'll join the Dispatch team and build the services that assign loads to drivers. This is an entry-level role for engineers graduating in 2026 or 2027. Start date: July 2027.
+
+What you'll do
+- Build and maintain backend services in Go and Java 17
+- Design REST and gRPC APIs used by our web and mobile apps
+- Write SQL and tune queries in PostgreSQL
+- Ship changes with tests, code review and continuous deployment
+
+What you need
+- BS in Computer Science or a related field, or equivalent practical experience
+- 0–2 years of professional experience (internships count)
+- Proficiency in Java or Go
+- Experience with relational databases such as PostgreSQL or MySQL
+- Familiarity with REST API design
+- Must be authorized to work in the United States; we are unable to sponsor visas for this role
+
+Nice to have
+- Experience with Kafka or another message queue
+- Exposure to AWS, GCP or Azure
+- Docker and Kubernetes experience is a plus
+- Contributions to open-source projects
+
+Our stack
+Go, Java 17, PostgreSQL, Kafka, gRPC, Docker, Kubernetes on AWS, Terraform.
+
+Pay and benefits
+The base salary range for this role is $98,000 – $122,000 per year. Medical, dental and vision coverage, a 401(k) match, and 20 days of paid time off.
+
+How to apply
+Applications close January 30, 2027. Apply at https://careers.tallowmere.example/jobs/TF-24117
+
+Tallowmere Freight Systems is a made-up company. This posting is sample data for tests.

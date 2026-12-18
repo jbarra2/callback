@@ -1,0 +1,63 @@
+# Callback's containers. Every published port listens on 127.0.0.1 only: Docker's
+# default would listen on every network interface.
+name: callback
+
+services:
+  # The real database. Its data lives in the external volume callback-pgdata,
+  # created once by hand (docker volume create callback-pgdata), so no compose
+  # command can delete it. The password comes from POSTGRES_PASSWORD in .env;
+  # only this one variable is passed in, never the rest of .env. Postgres 18
+  # keeps its data under /var/lib/postgresql/18/docker, so the volume is
+  # mounted at /var/lib/postgresql. Its profile keeps it out of a plain
+  # "docker compose up": it starts only when named (docker compose up -d db).
+  db:
+    profiles: ["real"]
+    image: postgres:18.7-trixie@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
+    environment:
+      POSTGRES_USER: callback
+      POSTGRES_DB: callback
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - callback-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "callback", "-d", "callback"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # The test database: a throwaway server for made-up data only. Its storage is
+  # in memory (tmpfs), so it starts empty and is gone when the container stops.
+  # The fixed password is safe to commit for that reason. Durability settings
+  # are off to keep tests fast.
+  db-test:
+    image: postgres:18.7-trixie@sha256:768da55bc59463b98ff61568830df30af8bd092a37cd58b96de65ce3ceb8b2a1
+    environment:
+      POSTGRES_USER: callback_test
+      POSTGRES_PASSWORD: callback_test
+      POSTGRES_DB: callback_test
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "callback_test", "-d", "callback_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # The PDF converter image: LibreOffice and poppler (docker/converter). Build it
+  # with: docker compose build converter. Compose never starts it:
+  # src/export/converter.ts runs one locked-down container per step, with no
+  # network and only a fresh temp folder mounted.
+  converter:
+    build: ./docker/converter
+    image: callback-converter:local
+    profiles: ["tools"]
+    network_mode: none
+
+volumes:
+  callback-pgdata:
+    external: true
